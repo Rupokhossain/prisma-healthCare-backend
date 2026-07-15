@@ -1,0 +1,29 @@
+model Appointment {
+    id String @id @default(uuid())
+
+    status AppointmentStatus @default(PENDING)
+
+    patientId String
+    patient   User   @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+    doctorId String
+    doctor   DoctorProfile @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+    slotId String @unique
+    slot   Slot   @relation(fields: [slotId], references: [id])
+
+    prescription Prescription?
+
+    review  Review?
+    payment Payment?
+
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
+enum AppointmentStatus {
+    PENDING
+    SCHEDULED
+    COMPLETED
+    CANCELED
+}
